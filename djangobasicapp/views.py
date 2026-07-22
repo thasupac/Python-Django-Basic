@@ -3,7 +3,7 @@ from django.http import HttpResponse
 # Create your views here.
 def index(request):
     # return HttpResponse("<h1>Wayu ME/<h1>") เป็นข้อความธรรมดา
-    name = 'Admin'
+    name = 'Admin wayu ME'
     age = 25
     return render(request, "index.html", {"fname":name, "age":age})  ###ดึง Template มาจาก .html
 

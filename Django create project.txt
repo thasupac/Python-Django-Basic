@@ -1,0 +1,13 @@
+##create project
+1.django-admin startproject "name"
+
+##runserver
+1.python manage.py runserver
+
+##start app
+1. python manage.py startapp djangobasicapp
+
+
+##create super user
+user:admin
+pass:wayu1234
