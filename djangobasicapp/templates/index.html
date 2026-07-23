@@ -5,7 +5,40 @@
 {% endblock title %}
 
 {% block content_link %}
-    <h1 style="color: brown;">Wayu ME</h1>
+    <h2 class="text-center">ข้อมูลประชากร</h2>
+    <!--{{all_Person}}  <!--ข้อมูลจาก views.py ตัวแปร all_person-->
+
+    <!-- เอามาจาก bootstrap-->
+    <table class="table">
+        <thead>
+            <tr>
+           
+            <th scope="col">รหัสประชากร</th>
+            <th scope="col">ชื่อประชากร</th>
+            <th scope="col">อายุ</th>
+            <th scope="col">แก้ไข</th>
+            <th scope="col">ลบ</th>
+            <th scope="col">Fill_date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- for loop ดึงข้อมูลจาก views.py ตัวแปร all_person-->
+            {% for person in all_Person %}
+            <tr>
+                <th scope="row">{{person.id}}</th>
+                <td>{{person.name}}</td>
+                <td>{{person.age}}</td>
+                <td><a href="/admin/djangobasicapp/person/{{person.id}}" class="btn btn-warning">แก้ไข</a></td>
+                <td><a href="/admin/djangobasicapp/person/{{person.id}}/delete" class="btn btn-danger">ลบ</a></td>
+                <td>{{person.date}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+
+
+
+    <!-- <h1 style="color: brown;">Wayu ME</h1>
     <p>sdfffffffffffffffffffffffffffffffffffffffffffffffffffffsdfsdfsd</p>
     <h1>Hello, {{fname | lower}}</h1>
     <h2>Your old is {{age}}</h2>
@@ -15,7 +48,7 @@
     {% else %}
         <h4>Your Teen</h4>
 
-    {% endif %}
+    {% endif %} -->
 {% endblock content_link %}
 
 
